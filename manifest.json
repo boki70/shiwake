@@ -1,0 +1,16 @@
+{
+  "name": "簿記3級 仕訳問題|70点で受かる簿記",
+  "short_name": "簿記3級仕訳",
+  "description": "日商簿記3級の仕訳を、本試験と同じ6択で練習できる問題アプリ",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#26a982",
+  "theme_color": "#26a982",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
