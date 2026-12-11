@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>簿記3級 仕訳問題|70点で受かる簿記</title>
+<title>簿記3級 仕訳問題|70点で受かる独学簿記</title>
 <meta name="theme-color" content="#26a982">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -34,7 +34,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Goth
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--dr);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) calc(120px + env(safe-area-inset-bottom))}
-.topbar{background:var(--paper);border-bottom:1.5px solid var(--rule);padding:14px max(4vw,14px) 12px}
+.topbar{background:var(--paper);border-bottom:1.5px solid var(--rule);padding:calc(env(safe-area-inset-top) + 30px) max(4vw,14px) 14px}
 .tb{max-width:760px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 h1{font-size:22px;line-height:1.15;margin:0;font-weight:900;letter-spacing:.02em;color:var(--brandd)}
 h1 small{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-top:4px;letter-spacing:0}
@@ -126,6 +126,16 @@ h1 small{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-to
 .row .meter i{display:block;height:100%;background:var(--brand)}
 .tile b{color:var(--ink)}
 .row .meter i.low{background:var(--orange)}
+.row .v.na{color:var(--sub);font-weight:700}
+.gstat{border-top:1px solid var(--line)}.gstat:first-of-type{border-top:0}
+.gstat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}.gstat>summary::-webkit-details-marker{display:none}
+.gstat>summary .row{flex:1;border:0}
+.gstat>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);margin:0 4px 6px 2px;transition:transform .2s}
+.gstat[open]>summary::after{transform:rotate(225deg);margin-bottom:0}
+.tsub{margin:0 0 10px;padding:4px 12px;border-radius:12px;background:var(--soft)}
+.tbtn{display:block;width:100%;border:0;background:transparent;text-align:left;padding:0}
+.tbtn+.tbtn .row{border-top:1px solid var(--line)}
+.row.sm{font-size:13px;padding:7px 0;border-top:0}.row.sm .meter{height:8px;background:var(--paper)}
 .row .v{text-align:right;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
 .row small{color:var(--sub);font-weight:400;font-size:12px}
 .hist{list-style:none;margin:0;padding:0}
@@ -218,20 +228,20 @@ body:not(.is-home) .topbar{display:none}
 <div class="gate" id="gate" hidden><form id="gateForm" autocomplete="off">
 <img src="icon-192.png" alt="">
 <h2>簿記3級 仕訳問題</h2>
-<p>noteメンバーシップの限定記事に載っている「今月の合言葉」を入力してください。合言葉は毎月1日に変わります。</p>
+<p>noteメンバーシップの限定記事に載っている「今月の合言葉」を、ひらがなで入力してください。合言葉は毎月1日に変わります。</p>
 <label for="pass" class="note" style="margin:0 0 6px">合言葉</label>
-<input id="pass" type="text" inputmode="text" autocapitalize="off" spellcheck="false">
+<input id="pass" type="text" inputmode="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="ひらがなで入力">
 <button class="btn" type="submit">はじめる</button>
 <p class="err" id="err" role="alert"></p>
 </form></div>
 <div class="topbar"><header class="tb">
-  <h1>簿記3級 仕訳問題<small>70点で受かる簿記</small></h1>
+  <h1>簿記3級 仕訳問題</h1>
   <div class="sum" id="sum"></div>
 </header></div>
 <div class="wrap">
 <main id="view"></main>
 
-<p class="foot" id="foot">© 70点で受かる簿記</p>
+<p class="foot" id="foot">© 70点で受かる独学簿記</p>
 </div>
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mttl"><h3 id="mttl">問題の途中です</h3><p>中断すると、ここまでの進み具合を保存して移動します。ホームの「つづきから」で再開できます。</p><div class="act" style="padding:0"><button class="btn ghost" id="mleave">中断する</button><button class="btn" id="mcont">つづける</button></div></div></div>
 <nav class="tabbar" aria-label="メニュー"><div class="in">
@@ -267,6 +277,7 @@ const Q={"仕訳": [{"q": "土地1,000㎡を1㎡あたり¥5,000で購入し、�
 
 
 
+
 const POOL=[...Object.values(ACC).flat(),"損益"];
 const CATS=Object.keys(Q);
 const GROUPS=[["商品売買", ["商品売買", "返品", "手付金(前払金・前受金)", "クレジット・商品券", "付随費用・運賃", "消費税"]], ["現金・預金", ["小切手", "小口現金", "当座借越", "預金", "現金過不足"]], ["債権・債務", ["手形・電子記録", "未払金・未収入金", "貸付金・借入金", "利息の計算", "仮払金・仮受金", "貸倒れ"]], ["固定資産", ["固定資産の購入", "固定資産の売却", "減価償却", "資本的支出と修繕費"]], ["給料・税金・会社", ["給料・預り金", "税金(租税公課)", "法人税等", "株式会社(設立・増資・配当)", "差入保証金"]], ["費用・収益の科目", ["費用の科目", "収益の科目"]], ["決算整理", ["売上原価", "貯蔵品", "貸倒引当金", "経過勘定", "再振替", "決算振替"]]];
@@ -282,7 +293,7 @@ const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const pct=(ok,n)=>n?Math.round(ok/n*100):null;
 
 let st={};try{st=JSON.parse(localStorage.getItem("boki3")||"{}")}catch(e){}
-st.weak=st.weak||{};st.flag=st.flag||{};st.stat=st.stat||{};st.exams=st.exams||[];
+st.weak=st.weak||{};st.flag=st.flag||{};st.stat=st.stat||{};st.tstat=st.tstat||{};st.exams=st.exams||[];
 for(const k of ["仕訳① 資産","仕訳② それ以外"])if(st.stat[k]){const s=st.stat["仕訳"]=st.stat["仕訳"]||{n:0,ok:0};s.n+=st.stat[k].n;s.ok+=st.stat[k].ok;delete st.stat[k]}
 try{const old=JSON.parse(localStorage.getItem("shiwake")||"{}");if(old.weak&&!st.migrated){Object.assign(st.weak,old.weak);st.migrated=1}}catch(e){}
 for(const k of Object.keys(st.weak))if(!BYID.has(k))delete st.weak[k];
@@ -317,6 +328,8 @@ function home(){
 <ul><li>金額は入っています。空欄をタップしてから科目を選んでください。埋まった欄をもう一度タップすると消せます。</li><li>間違えた問題は「苦手」に入り、2回正解すると卒業します。</li><li>まぐれで当たった問題などは「見直しチェック」を付けると、「見直し」からまとめて解けます。チェックは自分で外すまで残ります。</li><li>本試験モードは第1問と同じ15問(1問3点・45点満点)。時間を計り、最後にまとめて採点します。目安は15分です。</li></ul>
 <h4>ホーム画面に追加する</h4>
 <ul><li>iPhone(Safari):共有ボタン →「ホーム画面に追加」</li><li>Android(Chrome):右上のメニュー →「ホーム画面に追加」</li></ul>
+<h4>合言葉について</h4>
+<ul><li>合言葉はひらがなで入力します(カタカナでも入れます)。毎月1日に変わり、新しい合言葉はメンバーシップの記事でお知らせします。</li><li>iPhone:はじめてSafariで開いたときと、ホーム画面に追加したあとにもう1回聞かれます。そのあとは毎月1日以降に初めて開いたときに聞かれます。</li><li>Android:はじめて開いたときと、毎月1日以降に初めて開いたときに聞かれます。</li><li>ブラウザのデータを消したときや、別のスマホで開いたときも、もう一度聞かれます。</li></ul>
 <h4>ご利用について</h4>
 <ul><li>学習記録はお使いの端末・ブラウザに保存されます。別の端末とは共有されません。</li><li>合言葉は購入者さま専用です。SNSなどへの公開・転載はご遠慮ください。</li><li>問題は2026年度の簿記3級の出題範囲をもとに作成しています。</li></ul>
 </details>`;
@@ -384,6 +397,8 @@ function render(){
 }
 function record(q,ok){
   const s=st.stat[q.cat]=st.stat[q.cat]||{n:0,ok:0};s.n++;if(ok)s.ok++;
+  const gs=new Set();(q.t||[]).forEach(k=>{const g=GROUPS.find(x=>x[1].includes(k));if(g)gs.add("@"+g[0]);gs.add(k)});
+  gs.forEach(k=>{const a=st.tstat[k]=st.tstat[k]||{n:0,ok:0};a.n++;if(ok)a.ok++});
   if(ok){if(st.weak[q.q]&&--st.weak[q.q]<=0)delete st.weak[q.q]}else st.weak[q.q]=2;
   save();
 }
@@ -433,11 +448,14 @@ function topic(k){
 function stats(){
   stop();summary();setTab("stats");
   const t=total(),p=pct(t.ok,t.n);
-  const rows=CATS.map(k=>{const s=st.stat[k]||{n:0,ok:0},r=pct(s.ok,s.n);return `<div class="row"><span>${esc(k)}<small>全${Q[k].length}問・解いた数 ${s.n}</small></span><span class="meter"><i class="${r!=null&&r<70?"low":""}" style="width:${r||0}%"></i></span><span class="v">${r==null?"-":r+"%"}</span></div>`}).join("");
+  const bar=(name,sub,s,cls="")=>{const r=pct(s.ok,s.n);return `<span class="row ${cls}"><span>${esc(name)}<small>${sub}</small></span><span class="meter"><i class="${r!=null&&r<70?"low":""}" style="width:${r||0}%"></i></span><span class="v${r==null?" na":""}">${r==null?"—":r+"%"}</span></span>`};
+  const gq=g=>ALL.filter(q=>(q.t||[]).some(k=>g[1].includes(k))).length;
+  const rows=GROUPS.map(g=>{const s=st.tstat["@"+g[0]]||{n:0,ok:0};
+    return `<details class="gstat"><summary>${bar(g[0],`全${gq(g)}問・解いた数 ${s.n}`,s)}</summary><div class="tsub">${g[1].map(k=>{const a=st.tstat[k]||{n:0,ok:0};return `<button class="tbtn" data-tag="${esc(k)}">${bar(k,`解いた数 ${a.n} ›`,a,"sm")}</button>`}).join("")}</div></details>`}).join("");
   const ex=st.exams.slice(0,10);
   view.innerHTML=`<div class="pbar">成績</div>
   <div class="tiles"><div class="tile"><span>解いた数</span><b>${t.n}</b></div><div class="tile"><span>正答率</span><b>${p==null?"-":p+"%"}</b></div><div class="tile"><span>苦手</span><b>${weakQs().length}</b></div><div class="tile"><span>見直し</span><b>${flagQs().length}</b></div></div>
-  <div class="panel"><h2>分野ごとの正答率</h2>${rows}<p class="empty" style="margin-top:8px">70%未満の分野はオレンジで表示しています。</p></div>
+  <div class="panel"><h2>論点ごとの正答率</h2>${rows}<p class="empty" style="margin-top:8px">タップすると細かい論点が開き、そこから練習できます。70%未満はオレンジ、まだ解いていない論点は「—」です。</p></div>
   <div class="panel"><h2>本試験モードの記録</h2>${ex.length?`<ul class="hist">${ex.map(e=>`<li><span>${esc(e.d)}</span><span><b>${e.pt}</b> / 45点</span><span>${mmss(e.sec)}</span></li>`).join("")}</ul>`:`<p class="empty">まだ記録がありません。</p>`}</div>
   <div class="panel"><h2>記録を消す</h2><p class="empty" id="rsttxt">成績・苦手・見直しチェックをすべて消します。</p><div class="act" style="padding:12px 0 0"><button class="btn ghost" id="rst">記録を消す</button></div></div>`;
 }
@@ -466,14 +484,14 @@ view.addEventListener("click",ev=>{
   if(b.id==="check"){judge();checked=true;summary();render();$("#next")?.focus();return}
   if(b.id==="next"){if(mode==="exam")judge();idx++;idx<set.length?load():result();return}
   if(b.id==="rst"){$("#rsttxt").textContent="本当に消しますか?元に戻せません。";b.outerHTML='<button class="btn red" id="rst2">すべて消す</button>';return}
-  if(b.id==="rst2"){st={weak:{},flag:{},stat:{},exams:[],migrated:1};save();stats();return}
+  if(b.id==="rst2"){st={weak:{},flag:{},stat:{},tstat:{},exams:[],migrated:1};save();stats();return}
 });
 home();
 }
 </script>
 <script>
 {
-const HASHES={"2026-12": "bee6609687069230fd5a400da0845bbe9992f715dbdbe946f4a9859038684b24", "2027-01": "c6078670fdd3a16d760daa39d51c4cc9340879da375dd8d280123d41ccba4be0", "2027-02": "7f6e12b3843c966f4dab4f97013a52eeacb78679d833db21dbda6dc36d0c792b", "2027-03": "c9fa56c7102091ce59316e9c60dcc02638981f4fa742d02cbd9405e3ba577fe5", "2027-04": "9d761b8ebb14e03baa88431df1c377a114944accea4422c9e3cd590d3ae19fd2", "2027-05": "0daf2aef09fbbddaa59fa3bcd620fa03e80aff6b33c7a574af61b6a376033e6f", "2027-06": "966afcf65f1b0d65350e6f8fd66a2b1072a84ec0695644c342ce661549f0fc9e", "2027-07": "c8c0df3a4aafd57da3736737964a8a35593f4643582737dac69e4505fbe73557", "2027-08": "2da90b4b8b64aab45614345021b7c634b2a298df86457413f98607bdb7d1aac5", "2027-09": "7e81d49169c7b85818537ca747f4d6fe39809de2370b1c2578bb098f6329612e", "2027-10": "6b7ca5d867c07998a75a6b60f1a4232f21058c45e0304560034ba47a009df523", "2027-11": "799ba37e48d60cb3b4af2efe439f9e2576def0ac23621479fac263066372a25b", "2027-12": "ea8600f178f6675bbcb15dfef4abfab2755286f8f06990cd76b721ca70504918"};
+const HASHES={"2026-12": "233e4e4fd674a0eca982809d5123c06615cb677f3fa6a363f82c3ceeb6843fdc", "2027-01": "0952d882a24eeb8c8925962ae5f99ba5bea6d48f28d474b8342dc3ed5d9e8050", "2027-02": "55ab515c92b6dbd9ffae997320f8105ba47ffaa667057e04b46aecdc592d2227", "2027-03": "4dc190ac30f972f58516f8a070ca4fb7dd24c95edd097f3f0b97cee8a3658b3b", "2027-04": "924fb3a6c3e0208e998ffc29ee937a32b029ad92633ed58fb56454fe2579df32", "2027-05": "4bec2c26af4c19c6e40a78b2845892f70933014d2923ea00ec38b983fc63746b", "2027-06": "0c918ef059a1a330d86d53547442462c6a81477c9d1bd4c3912133501517731f", "2027-07": "65e3923c1f4f3dae8773413db65736b1169418b87b2d8b6655c58188c8a58d14", "2027-08": "91f43141d9df603044654b869aeeb2f4eaa5cb1cfd74ea84d10f6c34bf0163b0", "2027-09": "ac388c0a6f13628eba81fc5bf4acd04f388c09cab93fc0e5246fc43948fb2479", "2027-10": "108c4b0adcbf68d77fad09c66a07c313211c2bd04335d56d9d385e2d76b1cd58", "2027-11": "f56afd0f73fb14592307eeeb36d30cce37d6715cb7e928811793d6ad09881a7b", "2027-12": "bd7bbae64e1997771277c55a589c9dab108bc9ac9f2ed574a4002adad3fdda99"};
 const _d=new Date(),MONTH=_d.getFullYear()+"-"+String(_d.getMonth()+1).padStart(2,"0");
 const HASH=HASHES[MONTH]||"none";
 const g=document.getElementById("gate");
@@ -484,7 +502,7 @@ if(!ok){g.hidden=false;if(HASH==="none")document.getElementById("err").textConte
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
 document.getElementById("gateForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const v=document.getElementById("pass").value.trim().normalize("NFKC").toLowerCase();
+  const v=document.getElementById("pass").value.normalize("NFKC").replace(/\s+/g,"").replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).toLowerCase();
   if(await sha(v)===HASH){try{localStorage.setItem("boki3_unlock",HASH)}catch(_){}document.cookie="boki3_unlock="+HASH+"; max-age=3456000; path=/; SameSite=Lax; Secure";g.hidden=true}
   else document.getElementById("err").textContent="合言葉が違います。今月の合言葉か確認してください。";
 });
